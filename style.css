@@ -1,0 +1,56 @@
+* {
+    border: 0;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+}
+
+#banner {
+    min-height: 100vh;
+    background: url('assets/banner.jpg') center no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #fff;
+    gap: 1rem;
+}
+
+#banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+#banner-text {
+    color: #fff;
+    font-size: 3.75rem;
+    width: 50vw;
+    max-width: 50vw;
+    text-align: center;
+    opacity: 0.45;
+    position: relative;
+    z-index: 3;
+}
+
+#theme,
+#hashtag {
+    font-weight: 500;
+    font-size: 1.45rem;
+    position: relative;
+    z-index: 2;
+}
+
+#hashtag {
+    padding: 0.3rem;
+    background-color: rgba(160, 224, 160, 0.75);
+    border-radius: 0.25rem;
+}
