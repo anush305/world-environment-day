@@ -36,9 +36,18 @@ body {
     width: 50vw;
     max-width: 50vw;
     text-align: center;
-    opacity: 0.45;
+    opacity: 0.35;
     position: relative;
     z-index: 3;
+    transform: translateY(20px);
+    animation: appear-up 1.5s ease forwards;
+}
+
+@keyframes appear-up {
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 #theme,

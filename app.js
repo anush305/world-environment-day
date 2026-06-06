@@ -21,11 +21,17 @@ else {
     // World Environment Day is yet to come
     if (today < worldEnviromentDayDate) {
         const daysToGo = getDateDifferenceInDays(worldEnviromentDayDate, today);
-        mainText = 'World Environment Day is ' + daysToGo + ' days away - On June 5';
+        if (daysToGo == 1)
+            mainText = 'World Environment Day is tomorrow - On June 5';
+        else
+            mainText = 'World Environment Day is ' + daysToGo + ' days away - On June 5';
     } else { // WED is over
         const daysPast = getDateDifferenceInDays(today, worldEnviromentDayDate);
-        mainText = 'World Environment Day was ' + daysPast + ' days back - On June 5';
-        if (daysPast > 30) {
+        if (daysPast == 1)
+            mainText = 'World Environment Day was yesterday - On June 5';
+        else if (daysPast > 1 && daysPast <= 30)
+            mainText = 'World Environment Day was ' + daysPast + ' days back - On June 5';
+        else { /*if (daysPast > 30) */
             let nextYearsWEDDate = new Date(currentYear + 1, 5, 5);
             nextYearsWEDDate.setHours(0, 0, 0, 0);
             let daysToGo = getDateDifferenceInDays(nextYearsWEDDate, today);
@@ -39,5 +45,8 @@ function getDateDifferenceInDays(givenDate, targetDate) {
     let diffInDays = Math.abs(Math.ceil((givenDate - targetDate) / milliSecPerDay));
     return diffInDays;
 }
+
+document.getElementById('theme').innerText = 'Inspired by Nature. For Climate. For Our Future.';
+document.getElementById('hashtag').innerText = '#NowForClimate';
 
 // console.log(mainText);
